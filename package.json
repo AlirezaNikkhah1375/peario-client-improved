@@ -1,6 +1,6 @@
 {
   "name": "peario-client",
-  "version": "0.12.3",
+  "version": "0.13.0",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -13,13 +13,13 @@
     "axios": "^1.6.7",
     "change-case": "^5.4.2",
     "core-js": "^3.35.1",
-    "events": "^3.3.0",
     "hat": "^0.0.3",
     "hls.js": "^1.5.3",
     "ionicons": "^7.2.2",
     "langs": "^2.0.0",
     "postscribe": "^2.0.8",
     "querystring-es3": "^0.2.1",
+    "socket.io-client": "^4.8.1",
     "stremio-addon-client": "^1.16.1",
     "subtitle": "^4.2.1",
     "vue": "^3.4.15",
@@ -30,16 +30,16 @@
     "vuex": "^4.1.0"
   },
   "devDependencies": {
+    "@babel/eslint-parser": "^7.24.1",
     "@vue/cli-plugin-babel": "~5.0.8",
     "@vue/cli-plugin-eslint": "~5.0.8",
     "@vue/cli-service": "~5.0.8",
     "@vue/compiler-sfc": "^3.4.15",
-    "babel-eslint": "^10.0.3",
     "buffer": "^6.0.3",
-    "eslint": "^8.56.0",
+    "eslint": "^8.57.1",
     "eslint-plugin-vue": "^9.21.1",
-    "node-sass": "^9.0.0",
     "process": "^0.11.10",
+    "sass": "^1.77.0",
     "sass-loader": "^14"
   }
 }

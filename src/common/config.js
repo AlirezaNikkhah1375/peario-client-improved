@@ -4,8 +4,9 @@ const STREMIO_API_URL = "https://api.strem.io";
 const STREMIO_STREAMING_SERVER = "http://localhost:11470";
 const ADDON_COMMUNITY_LIST = 'https://stremio-addons.netlify.app/';
 const HLS_PLAYLIST = "stream-q-720.m3u8";
-const WS_SERVER = process.env.VUE_APP_WS_SERVER;
-const APP_TITLE = process.env.VUE_APP_TITLE;
+// Socket.io uses HTTP/HTTPS URLs (not ws/wss)
+const WS_SERVER = process.env.VUE_APP_WS_SERVER || 'https://localhost:8181';
+const APP_TITLE = process.env.VUE_APP_TITLE || 'PearIO';
 
 export {
     CINEMETA_URL,

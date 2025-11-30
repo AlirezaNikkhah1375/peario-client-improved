@@ -40,20 +40,31 @@ export default {
     actions: {
         start({ commit }) {
             ClientService.connect(WS_SERVER);
-            ClientService.events.on('opened', () => commit('updateStatus', true));
-            ClientService.events.on('closed', () => commit('updateStatus', false));
-            ClientService.events.on('ready', ({ user }) => {
+            
+            // Connection events
+            ClientService.on('connect', () => commit('updateStatus', true));
+            ClientService.on('disconnect', () => {
+                commit('updateStatus', false);
+                commit('updateReady', false);
+            });
+            ClientService.on('connect_error', (error) => {
+                console.error('Connection error:', error);
+                commit('updateStatus', false);
+            });
+            
+            // Server events
+            ClientService.on('ready', ({ user }) => {
                 commit('updateReady', true);
                 commit('updateUser', user);
             });
-            ClientService.events.on('user', ({ user }) => commit('updateUser', user));
-            ClientService.events.on('error', error => commit('updateError', error));
-            ClientService.events.on('room', room => {
+            ClientService.on('user', ({ user }) => commit('updateUser', user));
+            ClientService.on('error', error => commit('updateError', error));
+            ClientService.on('room', room => {
                 commit('updateRoom', room);
                 commit('clearMessages');
             });
-            ClientService.events.on('sync', room => commit('updateRoom', room));
-            ClientService.events.on('message', message => commit('updateMessages', message));
+            ClientService.on('sync', room => commit('updateRoom', room));
+            ClientService.on('message', message => commit('updateMessages', message));
         }
     }
 };
