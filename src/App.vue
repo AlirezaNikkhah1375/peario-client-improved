@@ -5,9 +5,9 @@
 
     <Header></Header>
     
-    <Error :type="client.error.type" v-if="client.error"></Error>
-    <Error type="server" v-if="!client.connected"></Error>
-    <Error type="stremio" v-if="!info.isStremioRunning"></Error>
+    <Error :type="client.error.type" v-if="client.error"/>
+    <Error type="server" v-if="!client.connected"/>
+    <Error type="stremio" v-if="!info.isStremioRunning"/>
 
     <div class="view-container">
         <div class="inner">

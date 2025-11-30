@@ -38,7 +38,7 @@
             </div>
 
             <div class="panel">
-                <VolumeContol class="control" />
+                <VolumeControl class="control" />
                 <SubtitlesControl class="control" v-if="options.src && options.meta" :videoUrl="options.src" :meta="options.meta" :userSubtitle="userSubtitle" />
                 <HlsControl class="control" v-if="options.hls" :options="options" />
                 <FullScreenControl class="control" :player="playerRef" :video="videoRef" />
@@ -56,7 +56,7 @@ import Subtitle from "./Subtitle.vue";
 import AutoSyncControl from "./controls/AutoSync.vue";
 import PlayPauseControl from "./controls/PlayPause.vue";
 import TimeBarControl from "./controls/TimeBar.vue";
-import VolumeContol from "./controls/Volume.vue";
+import VolumeControl from "./controls/Volume.vue";
 import SubtitlesControl from "./controls/Subtitles.vue";
 import HlsControl from "./controls/Hls.vue";
 import FullScreenControl from "./controls/FullScreen.vue";
